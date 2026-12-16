@@ -41,8 +41,7 @@ brown_2024 <- crimes_2024 %>% #  # All violent crimes @ Brown in 2024
 
 print(brown_2024)
 
-# -------------- COMPARISONS ---------------
-
+# -------------- COMPARISONS 
 
 compare_2024 <- bind_rows(cornell_2024, brown_2024) %>%
   # No double-counting— "on-campus" calculates the ones that happen in Residence Hall, so IGNORE.
@@ -58,7 +57,7 @@ compare_2024 <- bind_rows(cornell_2024, brown_2024) %>%
     Total_Vehicle_24 = sum(VEHIC24, na.rm = TRUE),
     .groups = "drop"
   ) %>%
-  # Calculate per 1,000 students metrics
+
   mutate(
     Enrollment = as.numeric(Total),
     Rape_Per_1000 = (Total_Rape_24 / Enrollment) * 1000,
@@ -76,7 +75,6 @@ print(compare_2024)
 # Non-violent Crimes
 
 compare_2024_nonviolent <- bind_rows(cornell_2024, brown_2024) %>%
-  # Prevent double-counting of dorms
   filter(Geography != "Residence Hall") %>%
   group_by(INSTNM, Total) %>% 
   summarize(
@@ -91,33 +89,30 @@ compare_2024_nonviolent <- bind_rows(cornell_2024, brown_2024) %>%
   )
 
 
-# ----------- VISUALIZATIONS --------------
+# ----------- VISUALIZATIONS 
 
 font_add_google("IBM Plex Sans", "ibm_plex")
 showtext_auto()
 theme_set(theme_minimal(base_family = "ibm_plex"))
 
-# 1. Reshape the data for a combined plot
+
 plot_data <- compare_2024 %>%
-  # Ensure Non-Violent crime is calculated in the main dataframe
   mutate(
     NonViolent_Crime_Per_1000 = compare_2024_nonviolent$NonViolent_Crime_Per_1000
   ) %>%
   select(INSTNM, Violent_Crime_Per_1000, NonViolent_Crime_Per_1000, Total_Crime_Per_1000) %>%
-  # Pivot the data so Crime Type becomes a categorical variable
+
   pivot_longer(
     cols = ends_with("1000"),
     names_to = "Crime_Type",
     values_to = "Rate"
   ) %>%
-  # Rename the categories for clean facet labels
   mutate(
     Crime_Type = factor(Crime_Type, 
                         levels = c("Violent_Crime_Per_1000", "NonViolent_Crime_Per_1000", "Total_Crime_Per_1000"),
                         labels = c("Violent Crime", "Non-Violent Crime", "Total Crime"))
   )
 
-# 2. Generate the combined faceted plot (No Shadows)
 ggplot(plot_data, aes(x = INSTNM, y = Rate, fill = INSTNM)) +
   geom_col(width = 0.5) + 
   facet_wrap(~ Crime_Type) +
