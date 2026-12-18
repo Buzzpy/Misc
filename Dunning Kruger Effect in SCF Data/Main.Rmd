@@ -1,0 +1,340 @@
+
+```{=html}
+<!-- Styling starts; this section has absolutely no relevant to the report itself :3 -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --navy: #0C084C;
+  --ocean: #096386;
+  --teal: #00B7A8;
+  --cream: #F0EEC8;
+  --bg: #F7F6E8;
+  --text: #1B1F2A;
+  --muted: #525B6C;
+  --line: #DCDAC0;
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.main-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 56px 28px 84px;
+}
+
+#header {
+  border-top: 0px solid var(--navy);
+  border-bottom: 0px solid var(--navy);
+  padding: 26px 0 22px;
+  margin-bottom: 44px;
+}
+
+h1.title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin: 0 0 14px 0;
+}
+
+h4.author, h4.date {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ocean);
+  margin: 2px 0;
+}
+
+h4.date {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  margin-top: 48px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ocean);
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+a {
+  color: var(--ocean);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--teal);
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+pre {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E3CE;
+  border-left: 3px solid var(--ocean);
+  border-radius: 6px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(12, 8, 76, 0.06);
+  margin: 20px 0;
+}
+
+pre:not([class]) {
+  background-color: rgba(240, 238, 200, 0.45);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  box-shadow: none;
+  color: var(--text);
+}
+
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  color: var(--navy);
+  background-color: var(--cream);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+  background-color: #FFFFFF;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(12, 8, 76, 0.04);
+}
+
+table thead th {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background-color: var(--cream);
+  border-bottom: 1.5px solid var(--ocean);
+  padding: 11px 14px;
+  text-align: left;
+}
+
+table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #ECEAD8;
+}
+
+blockquote {
+  border-left: 3px solid var(--teal);
+  background-color: rgba(240, 238, 200, 0.4);
+  padding: 10px 18px;
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  border-radius: 0 4px 4px 0;
+}
+</style>
+
+<!-- Styling ends. From here proceeds the report -->
+
+```
+
+
+---
+title: "The Dunning-Kruger Effect: Self-rated Financial Knowledge and Corresponding Net Worth in Consumer Finance Data [2025]"
+author: "Chenuli Dona"
+date: "`r Sys.Date()`"
+output: html_document
+---
+This analysis uses the 2025 Survey of Consumer Finances (SCF), a nationally representative Federal Reserve survey of U.S. households. Note that SCF oversamples wealthier households and fills in missing answers across five versions of the dataset, so all results below are weighted and averaged to accurately represent U.S. households. 
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 7, fig.height = 4, fig.align = "center")
+library(tidyverse)
+library(scf)
+library(knitr)
+
+```
+## 1. Question
+Among U.S. households in 2025, how does self-rated personal finance knowledge vary across household net worth tiers once education, age of the household head, and whether the household carries a credit card balance are held constant?
+
+In a certain sense: is there a dunning-kruger effect in data from the Survey of Consumer Finances where participants were asked to self-rate their financial knowledge, when compared to household's recorded net worth? For reference: [The Dunning-Kruger Effect, Britannica](https://www.britannica.com/science/Dunning-Kruger-effect)
+
+## 2. Data
+```{r}
+scf_data <- scf_load(2025)
+scf_data <- scf_update(
+  scf_data,
+  fin_know = ifelse(x7556 == -1, 0, x7556),
+  nw_tier = factor(
+    nwcat,
+    levels = 1:5,
+    labels = c("<25th", "25th-49th", "50th-74th", "75th-89th", "90th-100th")
+  ),
+  ed = factor(
+    edcl,
+    levels = 1:4,
+    labels = c("No HS", "HS", "Some college", "College")
+  )
+)
+
+scf_data
+```
+The variables used in this analysis can be explained as follows:
+
+1. `fin_know`: respondents were asked of their financial knowledge as "On a scale from zero to ten, where zero is not at all knowledgeable about personal finance and ten is very knowledgeable about personal finance, what number would you (and your [partner]) be on the scale?". For the sake of the analysis, we have recoded the SCF's -1 value (which represents a literal zero in the raw data) to 0, creating a 0 to 10 numeric scale.
+
+2. `nw_tier`: stands for the net worth tier (note: net worth = assets - debts); each household's net worth is broken down into 5 percentiles such as less than 25th, 25th to 49th, 50th to 74th, 75th to 89th and 90th to 100th.
+
+3. `ed`: Highest level of education completed by the household head, recoded as a four-category factor (No HS, HS, Some college, and College for a bachelor's degree or more).
+
+4. `age`: Age of the household head (the SCF reference person), measured in years (top-coded at 95 in the public dataset).
+
+5. `hccbal`: Binary indicator (0 or 1) of whether the household carries a credit card balance (1 = carries a balance, 0 = does not).   
+
+## 3. Description
+```{r}
+# weighted mean of self-rated financial knowledge
+overall_know <- scf_mean(scf_data, ~fin_know)
+know_by_nw <- scf_mean(scf_data, ~fin_know, by = ~nw_tier)
+
+```
+According to the code, weighted mean of the self-rated financial knowledge across U.S. households is `r round(overall_know$results$estimate, 3)`, on a 0-10 scale. To better understand net worth's relationship with financial knowledge rating, however, we can calculate the weighted average score for each net worth tier we split earlier.
+
+Note: because the federal reserve over-samples wealthy households in SCF, taking a plain, unweighted average would over-represent millionaires by returning a large mean; thus we use the `scf_mean()` function, as it applies survey weights to accurately represent all U.S. households.
+
+```{r echo=FALSE}
+know_by_nw
+```
+Note that a higher net worth tier goes with a higher weighted mean across the 5 groups, though the difference between each varies.
+
+To visualize this difference, the following graph can be used.
+```{r echo=FALSE, fig.height=5.5, fig.width=8}
+p <- scf_plot_cbar(
+  scf_data, ~fin_know, ~nw_tier,
+  title = "Self-Rated Financial Knowledge by Net Worth Tier",
+  xlab  = "Household Net Worth Percentile",
+  ylab  = "Mean Score (0–10 Scale)"
+)
+p$layers[[1]]$aes_params$fill <- "#096386"
+
+p +
+  coord_cartesian(ylim = c(0, 10)) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.background    = element_rect(fill = "#F7F6E8", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.y = element_line(color = "#DCDAC0"),
+    plot.title         = element_text(face = "bold", color = "#0C084C"),
+    axis.title         = element_text(color = "#525B6C", size = 11),
+    axis.text          = element_text(color = "#1B1F2A")
+  )
+```
+
+
+## 4. Model
+In the previous section, we noted that wealthier households rate their financial knowledge higher (which really doesn't support our Dunning-Kruger hypothesis but I digress); to test whether this gap still exists once we compare households of the **same education level**, **age**, and **credit card debt status**, we fit a weighted linear regression across the five SCF imputations.
+
+```{r results='asis'}
+m1 <- scf_ols(scf_data, fin_know ~ nw_tier + ed + age + hccbal)
+
+scf_regtable(m1, output = "markdown", model.names = "Financial Knowledge (0–10)")
+
+new_hh <- data.frame(
+  nw_tier = factor(
+    c("<25th", "25th-49th", "50th-74th", "75th-89th", "90th-100th"),
+    levels = c("<25th", "25th-49th", "50th-74th", "75th-89th", "90th-100th")),
+  ed = factor("College", levels = c("No HS", "HS", "Some college", "College")),
+  age = 50,
+  hccbal = 0
+)
+predict(m1, newdata = new_hh)
+```
+
+
+Here's an interpretation of the model results:
+
+- In comparison to households with a net worth less than 25th percentile, a household whose net worth is in the 25th to 49th percentile tier rate their financial knowledge 0.51 points higher. 50th to 74th percentile households rate themselves 0.77 higher, 75th to 89th percentile households rate them a 1.16 higher. The highest of all, households with 90th to 100th net worth percentile rates themselves 1.65 higher than the comparison group. This is, indeed, holding other variables like education, age and credit card balance constant and the p-value less than 0.001 makes the finding statistically significant.
+
+- Holding other variables constant, the education (of the reference person) in a household also has a significant relationship with the financial knowledge score. For example, in comparison to an education level of less than high school, a household with a high school diploma rates themselves 1.06 higher, and a household with some college education rates themselves 1.08 higher. Surprisingly, however, households with a college degree rates themselves 1.04 points higher, which is lower than households with a high school diploma or some college. 
+
+- Age's relationship with self-rated financial knowledge is also significant (p < 0.001). For every additional year in age, the financial knowledge goes up by 0.012.
+
+- The least significant finding here is the one between credit card balance revolving and the self-rated financial knowledge. In comparison to households who do not carry a revolving credit card balance, households who carry a balance rate themselves 0.145 points higher (which, however, is still statistically significant with a p value less than 0.05).
+
+Altogether, these variables explain 10.9% of the variation in self-rated financial knowledge (R^2 = 0.109).
+
+To make more sense of these variables' relationship with the financial knowledge rating, here's a sample scenario: for a 50-year-old college educated household with no credit card balance, the predicted self-rated financial knowledge rises from 6.63 in the bottom net worth tier to 8.27 in the top net worth tier.
+
+__
+
+To answer the question this report is based on, **is there a Dunning-Kruger effect here**?
+If we are referring to the internet's meme version of the effect where least wealthy households rate themselves higher than the richest, the answer is no. Even after controlling other variables like age, education and debt, there is a clear increase in confidence with higher net worth.
+
+However, there is an underlying pattern. Households in the bottom 25% of net worth rate their financial knowledge well above the midpoint of 5, and carrying a revolving credit card balance actually bumps self-rated knowledge up slightly rather than decreasing it. The education level also plays an interesting role here, as a college degree adds no extra confidence beyond a high school diploma when other variables are held constant.
+
+## 5. Model checks
+To check whether our linear model is a reasonable fit, we refit the regression using the standard `lm()` function and run two diagnostic tests: the Residuals vs. Fitted plot and the Cook's distance.
+
+```{r}
+# Extract Imputation 1 as a regular data frame
+imp1 <- scf_data$mi_design[[1]]$variables
+
+# Refit the same model with plain lm() for diagnostics
+c1 <- lm(fin_know ~ nw_tier + ed + age + hccbal, data = imp1)
+
+# Check 1: Linearity and equal spread (Residuals vs. Fitted)
+plot(c1, which = 1)
+
+# Check 2: Influential cases (Cook's distance, cutoff = 4/n)
+imp1$cook <- cooks.distance(c1)
+sum(imp1$cook > 4 / nrow(imp1))
+max(imp1$cook)
+```
+- Residuals vs. Fitted plot: this shows a mostly flat red trend line along the zero, which confirms that the linear model captures the relationship well.
+- Cook's distance: this test flags 261 households above the 4/n threshold, which mostly includes high wealth households who rated their financial knowledge near zero; since these are genuine survey responses rather than errors in data itself, we keep our main weighted model unchanged.
+
+## 6. Limitations
+- Wealth is a rough stand-in for actual financial skill, and this question only measures how knowledgeable households feel.
+- A single 2025 snapshot can't tell us whether wealth builds confidence or confidence builds wealth.
+- Our model explains 10.9% of the variation, leaving out things like income, risk tolerance, and personality, while hccbal = 0 lumps together households that pay off cards in full and those without a card at all.
