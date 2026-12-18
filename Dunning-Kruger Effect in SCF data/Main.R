@@ -1,3 +1,4 @@
+# NOTE: the package used, scf, may not support older versions of R/RStudio. If any errors occur in loading the data, please update your R/Rstudio versions.
 
 # Rich in Confidence? Testing the Dunning-Kruger Effect in U.S. Household Finance
 # Data: 2025 Survey of Consumer Finances 
